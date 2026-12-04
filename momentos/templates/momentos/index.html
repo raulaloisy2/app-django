@@ -32,7 +32,10 @@
                             <a href="" class="nav-link">Crear momento</a>
                         </li>
                         <li class="nav-item">
-                            <a href="{% url  'logout' %}" class="nav-link">Cerrar sesión</a>
+                            <form method="post" action="{% url 'logout' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="nav-link">Cerrar sesión</button>
+                            </form>
                         </li>
                     </ul>
                 </div>
